@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi FanPage Personal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --celeste: #00BFFF;
+      --celeste-oscuro: #0099CC;
+      --celeste-suave: #e0f7ff;
+      --negro: #111111;
+      --gris-texto: #444;
+      --blanco: #ffffff;
+      --borde: #d0edf7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #f4f9fc;
+      color: var(--negro);
+      padding-bottom: 65px;
+    }
+
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+    /* ── INICIO / HEADER ── */
+    #inicio {
+      background: var(--negro);
+      padding: 3rem 2rem;
+      border-bottom: 4px solid var(--celeste);
+    }
+
+    .contenedor {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-card {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .fotoperfil {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--celeste);
+      display: block;
+    }
+
+    .header-info h1 {
+      font-size: 1.9rem;
+      color: var(--blanco);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .header-info h1 span { color: var(--celeste); }
+
+    .cargo {
+      color: var(--celeste);
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+    }
+
+    .nacimiento {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .contacto-lista {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contacto-lista li {
+      color: #ccc;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contacto-lista li::before {
+      content: '◆';
+      color: var(--celeste);
+      font-size: 0.5rem;
+    }
+
+    .redes-sociales a {
+      display: inline-block;
+      padding: 7px 18px;
+      border: 2px solid var(--celeste);
+      border-radius: 25px;
+      text-decoration: none;
+      color: var(--celeste);
+      font-size: 0.85rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .redes-sociales a:hover {
+      background: var(--celeste);
+      color: var(--negro);
+    }
+
+    /* ── TÍTULOS DE SECCIÓN ── */
+    .seccion-titulo {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.5rem;
+      color: var(--negro);
+    }
+
+    .seccion-titulo::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--celeste);
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+
+    /* ── SECCIONES ── */
+    .seccion {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    /* ── SOBRE MÍ ── */
+    #sobre-mi-caja {
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 36px 40px;
+      border-left: 5px solid var(--celeste);
+      box-shadow: 0 2px 12px rgba(0,191,255,0.08);
+      line-height: 1.85;
+      text-align: justify;
+      color: var(--gris-texto);
+    }
+
+    #sobre-mi-caja p { margin-bottom: 14px; }
+    #sobre-mi-caja p:last-child { margin-bottom: 0; }
+
+    /* ── FORMACIÓN ── */
+    .formacion-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      border-left: 5px solid var(--celeste);
+      box-shadow: 0 2px 8px rgba(0,191,255,0.07);
+    }
+
+    .formacion-anios {
+      min-width: 130px;
+      color: var(--celeste-oscuro);
+      font-size: 0.85rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      padding-top: 3px;
+    }
+
+    .formacion-detalle h3 {
+      font-size: 1.05rem;
+      color: var(--negro);
+      margin-bottom: 4px;
+    }
+
+    .institucion {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .formacion-cursos {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .formacion-cursos li {
+      background: var(--celeste-suave);
+      color: var(--celeste-oscuro);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── HABILIDADES ── */
+    .habilidades-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .habilidades-bloque {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,191,255,0.07);
+    }
+
+    .habilidades-bloque h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--celeste-oscuro);
+      border-bottom: 2px solid var(--celeste);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .habilidad-item { margin-bottom: 14px; }
+
+    .habilidad-nombre {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--gris-texto);
+      margin-bottom: 6px;
+    }
+
+    .habilidad-nombre span:last-child {
+      color: var(--celeste-oscuro);
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .barra-fondo {
+      background: #dff3fc;
+      border-radius: 99px;
+      height: 8px;
+    }
+
+    .barra-relleno {
+      background: linear-gradient(90deg, var(--celeste-oscuro), var(--celeste));
+      border-radius: 99px;
+      height: 8px;
+    }
+
+    .blandas-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .blandas-lista li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--gris-texto);
+    }
+
+    .blandas-lista li::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--celeste);
+      flex-shrink: 0;
+    }
+
+    /* ── EXPERIENCIA ── */
+    .exp-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      border-left: 5px solid var(--celeste);
+      box-shadow: 0 2px 8px rgba(0,191,255,0.07);
+    }
+
+    .exp-icono {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--celeste-suave);
+      border: 2px solid var(--celeste);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .exp-detalle { flex: 1; }
+    .exp-detalle h3 { font-size: 1.05rem; margin-bottom: 3px; }
+    .exp-empresa { color: #777; font-size: 0.9rem; margin-bottom: 6px; }
+
+    .exp-tiempo {
+      display: inline-block;
+      background: var(--celeste-suave);
+      color: var(--celeste-oscuro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 20px;
+      padding: 3px 12px;
+      margin-bottom: 12px;
+    }
+
+    .exp-funciones { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+    .exp-funciones li {
+      font-size: 0.88rem;
+      color: #444;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .exp-funciones li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--celeste);
+    }
+
+    .exp-sin-experiencia {
+      text-align: center;
+      padding: 40px 20px;
+      border: 2px dashed var(--celeste);
+      border-radius: 12px;
+      color: #888;
+      font-size: 0.95rem;
+      background: var(--celeste-suave);
+    }
+
+    /* ── BARRA INFERIOR ── */
+    .barra-inferior {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--negro);
+      border-top: 3px solid var(--celeste);
+      padding: 8px 0;
+      z-index: 100;
+    }
+
+    .barra-inferior ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .barra-inferior a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .barra-inferior a:hover { color: var(--celeste); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .habilidades-grid { grid-template-columns: 1fr; }
+      .header-info h1 { font-size: 1.4rem; }
+      .formacion-card { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- INICIO -->
+<section id="inicio">
+  <div class="contenedor">
+    <div class="header-card">
+      <img src="C:\Users\equipo10\Desktop\html\recursos\YO2.png" alt="Foto de perfil" class="fotoperfil">
+
+      <div class="header-info">
+        <h1>RONNY WESLEY PICHIS BENITES</h1>
+
+        <p class="cargo">PROGRAMADOR · ESTUDIANTE DE COMPUTACIÓN E INFORMÁTICA</p>
+
+        <p class="nacimiento">📅 Nacimiento — 01 de Septiembre del 2007</p>
+
+        <ul class="contacto-lista">
+          <li>Moyobamba - San Martín - Perú</li>
+          <li>rwpbpichis2020@email.com</li>
+          <li>+51 992 139 287</li>
+        </ul>
+
+        <div class="redes-sociales">
+          <a href="https://www.instagram.com/w3sl3y_2007?igsh=MTE3cHBzbnFtd2YzZQ==" target="_blank">
+            📸 Mi Instagram Personal
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<div class="seccion" id="sobre-mi">
+  <h2 class="seccion-titulo">Sobre mí</h2>
+  <div id="sobre-mi-caja">
+    <p>Hola, buenos días/tardes.</p>
+    <p>
+      Mi nombre es <strong>Ronny Wesley Pichis Benites</strong>,
+      tengo 18 años y actualmente curso el quinto ciclo de la carrera de
+      Computación e Informática en el Instituto de Educación Superior Privado
+      «Félix de la Rosa Reátegui y Gaviria» — ISFER.
+    </p>
+    <p>
+      Me apasiona el desarrollo de software, especialmente el área de programación.
+      Considero que una de mis principales fortalezas es la capacidad de combinar
+      la lógica y el análisis propios de la programación con la creatividad.
+    </p>
+    <p>
+      Además, tengo un gran interés por el diseño de historias y experiencias,
+      lo que me permite enfocarme no solo en que una aplicación funcione correctamente,
+      sino también en que sea intuitiva, atractiva y significativa para el usuario.
+    </p>
+    <p>
+      Actualmente, me encuentro en búsqueda de mi primera oportunidad laboral,
+      donde pueda aplicar los conocimientos adquiridos durante mi formación,
+      aportar nuevas ideas y continuar desarrollando mis habilidades profesionales.
+    </p>
+  </div>
+</div>
+
+<!-- FORMACIÓN ACADÉMICA -->
+<div class="seccion" id="formacion">
+  <h2 class="seccion-titulo">Formación Académica</h2>
+
+  <div class="formacion-card">
+    <div class="formacion-anios">2024 — Actualmente</div>
+    <div class="formacion-detalle">
+      <h3>Computación e Informática</h3>
+      <p class="institucion">Instituto de Educación Superior Privado ISFER · Moyobamba, Perú</p>
+      <ul class="formacion-cursos">
+        <li>Programación Web</li>
+        <li>Base de Datos</li>
+        <li>Redes y Comunicaciones</li>
+        <li>Sistemas Operativos</li>
+        <li>Algoritmos y Programación</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formacion-card">
+    <div class="formacion-anios">2018 — 2025</div>
+    <div class="formacion-detalle">
+      <h3>Educación Secundaria</h3>
+      <p class="institucion">Serafín Filomeno · Moyobamba, Perú</p>
+    </div>
+  </div>
+
+  <div class="formacion-card">
+    <div class="formacion-anios">2013 — 2019</div>
+    <div class="formacion-detalle">
+      <h3>Educación Primaria</h3>
+      <p class="institucion">Juan Climaco Vela Reyes · Moyobamba, Perú</p>
+    </div>
+  </div>
+</div>
+
+<!-- HABILIDADES -->
+<div class="seccion" id="habilidades">
+  <h2 class="seccion-titulo">Habilidades</h2>
+
+  <div class="habilidades-grid">
+    <div class="habilidades-bloque">
+      <h3>Técnicas</h3>
+
+      <div class="habilidad-item">
+        <div class="habilidad-nombre"><span>HTML / CSS</span><span>50%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno" style="width:50%"></div></div>
+      </div>
+      <div class="habilidad-item">
+        <div class="habilidad-nombre"><span>JavaScript</span><span>60%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno" style="width:60%"></div></div>
+      </div>
+      <div class="habilidad-item">
+        <div class="habilidad-nombre"><span>Python</span><span>70%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno" style="width:70%"></div></div>
+      </div>
+      <div class="habilidad-item">
+        <div class="habilidad-nombre"><span>Base de Datos (SQL)</span><span>55%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno" style="width:55%"></div></div>
+      </div>
+      <div class="habilidad-item">
+        <div class="habilidad-nombre"><span>Redes y Sistemas</span><span>50%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno" style="width:50%"></div></div>
+      </div>
+    </div>
+
+    <div class="habilidades-bloque">
+      <h3>Blandas</h3>
+      <ul class="blandas-lista">
+        <li>Trabajo en equipo</li>
+        <li>Resolución de problemas</li>
+        <li>Comunicación efectiva</li>
+        <li>Adaptabilidad</li>
+        <li>Pensamiento lógico y creativo</li>
+        <li>Autodidacta</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCIA LABORAL -->
+<div class="seccion" id="experiencia">
+  <h2 class="seccion-titulo">Experiencia Laboral</h2>
+
+  <div class="exp-sin-experiencia">
+     Actualmente en búsqueda de mi primera experiencia laboral.
+  </div>
+
+  <!--
+  <div class="exp-card">
+    <div class="exp-icono">🏢</div>
+    <div class="exp-detalle">
+      <h3>Nombre del Cargo</h3>
+      <p class="exp-empresa">Nombre de la Empresa · Ciudad, Perú</p>
+      <span class="exp-tiempo">Enero 2025 — Actualmente</span>
+      <ul class="exp-funciones">
+        <li>Función o tarea que realizabas.</li>
+        <li>Otra función importante del puesto.</li>
+        <li>Logro o responsabilidad destacada.</li>
+      </ul>
+    </div>
+  </div>
+  -->
+</div>
+
+<!-- BARRA DE NAVEGACIÓN INFERIOR -->
+<nav class="barra-inferior">
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+  </ul>
+</nav>
+
+</body>
+</html>
